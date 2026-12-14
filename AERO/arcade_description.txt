@@ -1,0 +1,30 @@
+AERO
+
+A first-person arena shooter for Thumby Color. Battle a robot opponent
+across four maps, or link two Thumby Colors with a USB-C cable for a
+real two-player match.
+
+Every match rolls a random primary and secondary weapon from a
+19-gun arsenal: pulse guns, a burst rifle, a flamethrower, a grenade
+launcher, a grapple-hook shotgun, a railgun and more. Each map has
+its own twist: health, ammo and speed pickups, and a trainyard where
+blizzard whiteouts roll in.
+
+Menu Controls:
+  - A button: vs bot (pick a map, roll your loadout)
+  - B button: link play lobby (two devices, USB-C cable)
+  - Left bumper: armory (browse guns, stats, finishes)
+  - Right bumper: settings (crosshair, sensitivity, volume, haptics)
+  - Menu button: exit
+
+Game Controls:
+  - D-pad: move and turn
+  - Left bumper: aim down sights (grapple on the 1887)
+  - Right bumper: shoot
+  - B tap: jump, B hold: run
+  - A tap: crouch, A hold: swap primary/secondary
+  - Menu button: pause
+
+First to 5 kills wins the match.
+
+Author: GlerschNersch
