@@ -1,8 +1,8 @@
 AERO
 
 A first-person arena shooter for Thumby Color. Battle a robot opponent
-across four maps, or link two Thumby Colors with a USB-C cable for a
-real two-player match.
+across four maps, survive escalating zombie horde waves, or link two
+Thumby Colors with a USB-C cable for a real two-player match.
 
 Every match rolls a random primary and secondary weapon from a
 19-gun arsenal: pulse guns, a burst rifle, a flamethrower, a grenade
@@ -10,8 +10,12 @@ launcher, a grapple-hook shotgun, a railgun and more. Each map has
 its own twist: health, ammo and speed pickups, and a trainyard where
 blizzard whiteouts roll in.
 
+Zombie Horde mode pits you against waves of shamblers, runners and
+tanks that hunt you through the map. Clear a wave to heal and roll a
+fresh loadout. How many waves can you survive?
+
 Menu Controls:
-  - A button: vs bot (pick a map, roll your loadout)
+  - A button: play (pick vs bot or zombie horde, then a map)
   - B button: link play lobby (two devices, USB-C cable)
   - Left bumper: armory (browse guns, stats, finishes)
   - Right bumper: settings (crosshair, sensitivity, volume, haptics)
@@ -25,6 +29,6 @@ Game Controls:
   - A tap: crouch, A hold: swap primary/secondary
   - Menu button: pause
 
-First to 5 kills wins the match.
+First to 5 kills wins a duel. In horde mode, survive as long as you can.
 
 Author: GlerschNersch
