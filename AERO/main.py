@@ -1,7 +1,8 @@
-# ThumbArena v0.3 - first-person arena shooter for Thumby Color
+# AERO v0.12 - first-person arena shooter for Thumby Color
 # Raycast walls rendered straight into the engine framebuffer, sprite
-# opponent, hitscan shooting, title / countdown / pause / win flow,
-# tone-based sound effects, saved win record.
+# opponent, projectile shooting, title / countdown / pause / win flow,
+# tone-based sound effects, saved win record. Modes: VS BOT duel,
+# link play, and ZOMBIE HORDE survival waves (v0.12).
 #
 # Controls (mapping set by Matt 2026-12-03):
 #   Title:  A = start match, MENU = exit to launcher
@@ -258,13 +259,16 @@ FONT = {
     "C": (".##", "#..", "#..", "#..", ".##"), "D": ("##.", "#.#", "#.#", "#.#", "##."),
     "E": ("###", "#..", "##.", "#..", "###"), "F": ("###", "#..", "##.", "#..", "#.."),
     "G": (".##", "#..", "#.#", "#.#", ".#."), "H": ("#.#", "#.#", "###", "#.#", "#.#"),
-    "I": ("###", ".#.", ".#.", ".#.", "###"), "K": ("#.#", "#.#", "##.", "#.#", "#.#"),
+    "I": ("###", ".#.", ".#.", ".#.", "###"), "J": ("..#", "..#", "..#", "#.#", ".#."),
+    "K": ("#.#", "#.#", "##.", "#.#", "#.#"),
     "L": ("#..", "#..", "#..", "#..", "###"), "M": ("#.#", "###", "###", "#.#", "#.#"),
     "N": ("#.#", "###", "###", "###", "#.#"), "O": (".#.", "#.#", "#.#", "#.#", ".#."),
     "P": ("##.", "#.#", "##.", "#.#", "#.#"), "R": ("##.", "#.#", "##.", "#.#", "#.#"),
     "S": (".##", "#..", ".#.", "..#", "##."), "T": ("###", ".#.", ".#.", ".#.", ".#."),
+    "Q": (".#.", "#.#", "#.#", "##.", ".##"),
     "U": ("#.#", "#.#", "#.#", "#.#", "###"), "V": ("#.#", "#.#", "#.#", "#.#", ".#."),
-    "W": ("#.#", "#.#", "###", "###", "#.#"), "Y": ("#.#", "#.#", ".#.", ".#.", ".#."),
+    "W": ("#.#", "#.#", "###", "###", "#.#"), "X": ("#.#", "#.#", ".#.", "#.#", "#.#"),
+    "Y": ("#.#", "#.#", ".#.", ".#.", ".#."), "Z": ("###", "..#", ".#.", "#..", "###"),
     "0": ("###", "#.#", "#.#", "#.#", "###"), "1": (".#.", "##.", ".#.", ".#.", "###"),
     "2": ("##.", "..#", ".#.", "#..", "###"), "3": ("##.", "..#", ".#.", "..#", "##."),
     "4": ("#.#", "#.#", "###", "..#", "..#"), "5": ("###", "#..", "##.", "..#", "##."),
@@ -328,7 +332,62 @@ SPRITE_SHADE = {"H": c565(64, 70, 42), "F": c565(190, 148, 114),
                 "B": c565(28, 22, 16), "G": c565(50, 50, 58),
                 "E": c565(30, 24, 20)}
 
-def draw_sprite(cx, base_y, size, hit, dist=-1.0):
+# zombie sprite for horde mode (v0.12): arms reaching forward, glowing
+# eyes, gore patches. A = arms (skin), G = gore.
+ZSPRITE = (
+    "................",
+    ".....HHHHHH.....",
+    "....HHHHHHHH....",
+    "....HFFFFFFH....",
+    "....FEEFFEEF....",
+    "....FFFFFFFF....",
+    ".....FFFFFF.....",
+    "..AAJJJJJJJJAA..",
+    "..AAJJJJJJJJAA..",
+    "...AJJJGGJJJA...",
+    "....JJJJJJJJ....",
+    "....JJJGGJJJ....",
+    "....JJJJJJJJ....",
+    "....PPPPPPPP....",
+    "....PPP..PPP....",
+    "....PPP..PPP....",
+    "....PPP...PPP...",
+    "....PPP....PPP..",
+    "...BBB.....BBB..",
+    "...BBB.....BBB..",
+)
+ZOMBIE_COLS = {"H": c565(52, 60, 44), "F": c565(140, 190, 110),
+               "A": c565(130, 178, 100), "J": c565(110, 84, 58),
+               "P": c565(70, 66, 60), "B": c565(40, 34, 28),
+               "G": c565(160, 30, 30), "E": c565(230, 255, 90)}
+ZOMBIE_SHADE = {"H": c565(36, 42, 30), "F": c565(104, 148, 82),
+                "A": c565(96, 138, 74), "J": c565(80, 60, 40),
+                "P": c565(50, 47, 42), "B": c565(28, 24, 20),
+                "G": c565(116, 22, 22), "E": c565(230, 255, 90)}
+RUNNER_COLS = {"H": c565(40, 36, 34), "F": c565(215, 220, 200),
+               "A": c565(200, 205, 185), "J": c565(170, 40, 40),
+               "P": c565(60, 58, 66), "B": c565(36, 32, 30),
+               "G": c565(140, 24, 24), "E": c565(255, 70, 50)}
+RUNNER_SHADE = {"H": c565(28, 25, 24), "F": c565(168, 173, 154),
+                "A": c565(154, 158, 140), "J": c565(124, 30, 30),
+                "P": c565(43, 41, 47), "B": c565(25, 22, 21),
+                "G": c565(100, 18, 18), "E": c565(255, 70, 50)}
+TANK_COLS = {"H": c565(24, 26, 22), "F": c565(90, 140, 80),
+             "A": c565(82, 128, 72), "J": c565(90, 90, 100),
+             "P": c565(52, 50, 56), "B": c565(30, 28, 26),
+             "G": c565(150, 28, 28), "E": c565(255, 160, 40)}
+TANK_SHADE = {"H": c565(16, 18, 15), "F": c565(66, 106, 58),
+              "A": c565(60, 96, 52), "J": c565(64, 64, 72),
+              "P": c565(38, 36, 40), "B": c565(21, 20, 18),
+              "G": c565(108, 20, 20), "E": c565(255, 160, 40)}
+ZOMBIE_PALS = ((ZOMBIE_COLS, ZOMBIE_SHADE), (RUNNER_COLS, RUNNER_SHADE),
+               (TANK_COLS, TANK_SHADE))
+
+def draw_sprite(cx, base_y, size, hit, dist=-1.0, sprite=None, cols=None, shade=None):
+    if sprite is None:
+        sprite = SPRITE
+        cols = SPRITE_COLORS
+        shade = SPRITE_SHADE
     # size = sprite width in px; height follows the 16:20 aspect.
     # dist >= 0 enables per-column wall clipping against zbuf, so the
     # opponent shows partially around cover instead of popping in and
@@ -353,12 +412,12 @@ def draw_sprite(cx, base_y, size, hit, dist=-1.0):
                 if dist >= zbuf[r]:
                     continue
             for sy in range(20):
-                ch = SPRITE[sy][sx]
+                ch = sprite[sy][sx]
                 if ch == ".":
                     continue
-                col = RED if hit else SPRITE_COLORS[ch]
+                col = RED if hit else cols[ch]
                 if sx >= 11 and not hit:
-                    col = SPRITE_SHADE[ch]
+                    col = shade[ch]
                 fill_rect(px, y0 + sy * block, block, block, col)
         return x0, y0, w, h
     w = size
@@ -379,12 +438,12 @@ def draw_sprite(cx, base_y, size, hit, dist=-1.0):
                 continue
         sx = dxp * 16 // w
         for dyp in range(h):
-            ch = SPRITE[dyp * 20 // h][sx]
+            ch = sprite[dyp * 20 // h][sx]
             if ch == ".":
                 continue
-            col = RED if hit else SPRITE_COLORS[ch]
+            col = RED if hit else cols[ch]
             if sx >= 11 and not hit:
-                col = SPRITE_SHADE[ch]
+                col = shade[ch]
             fill_rect(px, y0 + dyp, 1, 1, col)
     return x0, y0, w, h
 
@@ -549,10 +608,21 @@ class Actor:
         self.shock = 0    # SHOCK gun slow timer (bot only)
 
     def try_move(self, nx, ny):
-        if not solid(nx + 0.2, self.y) and not solid(nx - 0.2, self.y):
-            self.x = nx
-        if not solid(self.x, ny + 0.2) and not solid(self.x, ny - 0.2):
-            self.y = ny
+        # leading-edge checks only: testing both sides wedges an actor
+        # that ends up within 0.2 of a wall (found by horde sim: maze
+        # zombies froze forever against walls they could not leave)
+        if nx > self.x:
+            if not solid(nx + 0.2, self.y):
+                self.x = nx
+        elif nx < self.x:
+            if not solid(nx - 0.2, self.y):
+                self.x = nx
+        if ny > self.y:
+            if not solid(self.x, ny + 0.2):
+                self.y = ny
+        elif ny < self.y:
+            if not solid(self.x, ny - 0.2):
+                self.y = ny
 
     def respawn(self, x, y, a):
         self.x = x
@@ -816,6 +886,273 @@ def bot_think(dt):
         bot.try_move(bot.x + math.cos(bot.a) * 1.1 * slow * dt,
                      bot.y + math.sin(bot.a) * 1.1 * slow * dt)
 
+# ---------------------------------------------------------------- zombie horde (v0.12)
+# Survival waves on the duel maps. Zombies path to the player over a
+# BFS distance field from the player's cell (recomputed when the
+# player changes cell), so they route around crates and maze walls
+# instead of grinding on them. Kinds: 0 shambler, 1 runner (fast,
+# frail, from wave 3), 2 tank (slow, huge, from wave 5).
+mode_horde = False
+mode_sel = 0        # mode select cursor: 0 duel, 1 horde
+horde_best = 0
+try:
+    horde_best = engine_save.load("hbest", 0)
+except Exception:
+    horde_best = 0
+zombies = []        # [x, y, hp, kind, flash, atk_cd, slow, phase, maxhp, wob]
+horde_wave = 1
+horde_queue = 0     # zombies still to spawn this wave
+horde_spawned = 0   # spawned so far this wave (tank pacing)
+horde_kills = 0
+horde_spawn_timer = 0
+horde_banner = 0
+horde_new_best = False
+groan_timer = 120
+zfield = []
+zfield_cell = (-1, -1)
+# kind stats: (hp mult, speed, melee dmg, sprite scale, hit radius)
+ZKINDS = ((1.0, 1.15, 10, 1.0, 0.42),
+          (0.55, 2.05, 7, 0.92, 0.38),
+          (6.0, 0.72, 22, 1.45, 0.60))
+HORDE_ALIVE_CAP = 8
+
+def horde_wave_count(w):
+    return 4 + w * 2
+
+def horde_reset():
+    global zombies, horde_wave, horde_queue, horde_spawned, horde_kills
+    global horde_spawn_timer, horde_banner, horde_new_best, zfield_cell
+    zombies = []
+    horde_wave = 1
+    horde_queue = horde_wave_count(1)
+    horde_spawned = 0
+    horde_kills = 0
+    horde_spawn_timer = 45
+    horde_banner = 90
+    horde_new_best = False
+    zfield_cell = (-1, -1)
+
+def bfs_field():
+    global zfield, zfield_cell
+    pcx = int(player.x)
+    pcy = int(player.y)
+    if (pcx, pcy) == zfield_cell and len(zfield) == MAP_H:
+        return
+    zfield_cell = (pcx, pcy)
+    zfield = [[-1] * MAP_W for _ in range(MAP_H)]
+    if solid(player.x, player.y):
+        return
+    zfield[pcy][pcx] = 0
+    queue = [(pcx, pcy)]
+    head = 0
+    while head < len(queue):
+        cx, cy = queue[head]
+        head += 1
+        d = zfield[cy][cx] + 1
+        for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+            if 0 <= nx < MAP_W and 0 <= ny < MAP_H \
+                    and zfield[ny][nx] < 0 and MAP[ny][nx] == 0:
+                zfield[ny][nx] = d
+                queue.append((nx, ny))
+
+def spawn_zombie():
+    global horde_queue, horde_spawned
+    # spawn at a corner spawn point well away from the player
+    best = None
+    best_d = -1.0
+    for s in SPAWNS:
+        dx = s[0] - player.x
+        dy = s[1] - player.y
+        d = dx * dx + dy * dy
+        if d > 25 and randint(0, 1):
+            best = s
+            break
+        if d > best_d:
+            best_d = d
+            best = s
+    kind = 0
+    if horde_wave >= 5 and horde_spawned % 7 == 6:
+        kind = 2
+    elif horde_wave >= 3 and randint(0, 99) < 25:
+        kind = 1
+    base_hp = 34 + horde_wave * 7
+    hp = int(base_hp * ZKINDS[kind][0])
+    zombies.append([best[0] + randint(-30, 30) / 100.0,
+                    best[1] + randint(-30, 30) / 100.0,
+                    hp, kind, 0, 0, 0, randint(0, 11), hp,
+                    randint(-25, 25) / 100.0])
+    horde_queue -= 1
+    horde_spawned += 1
+
+def hurt_zombie(z, dmg):
+    global horde_kills
+    if z[2] <= -9000:
+        return
+    z[2] -= dmg
+    z[4] = 3
+    if z[2] <= 0:
+        z[2] = -9999
+        horde_kills += 1
+        sfx(2, randint(55, 80), 8)
+        for _ in range(4):
+            sparks.append([z[0] + randint(-4, 4) / 10.0,
+                           z[1] + randint(-4, 4) / 10.0, 4])
+
+def horde_hurt_player(dmg):
+    global state, horde_best, horde_new_best
+    if player.hp <= 0:
+        return
+    player.hp -= dmg
+    player.flash = 3
+    pulse_rumble(140, 3)
+    sfx(1, 120, 5)
+    if player.hp <= 0:
+        player.hp = 0
+        if horde_wave > horde_best:
+            horde_best = horde_wave
+            horde_new_best = True
+            try:
+                engine_save.save("hbest", horde_best)
+            except Exception:
+                pass
+        jingle([(262, 10), (196, 10), (131, 18)])
+        state = HORDE_OVER
+
+def zmove(z, nx, ny):
+    if nx > z[0]:
+        if not solid(nx + 0.2, z[1]):
+            z[0] = nx
+    elif nx < z[0]:
+        if not solid(nx - 0.2, z[1]):
+            z[0] = nx
+    if ny > z[1]:
+        if not solid(z[0], ny + 0.2):
+            z[1] = ny
+    elif ny < z[1]:
+        if not solid(z[0], ny - 0.2):
+            z[1] = ny
+
+def horde_tick(dt):
+    global horde_wave, horde_queue, horde_spawned, horde_spawn_timer
+    global horde_banner, groan_timer, weapon, reload_timer, burst_left
+    global swap_timer
+    if horde_banner > 0:
+        horde_banner -= 1
+    bfs_field()
+    if horde_queue > 0 and len(zombies) < HORDE_ALIVE_CAP:
+        horde_spawn_timer -= 1
+        if horde_spawn_timer <= 0:
+            horde_spawn_timer = 36
+            spawn_zombie()
+    groan_timer -= 1
+    if groan_timer <= 0:
+        groan_timer = randint(80, 200)
+        if zombies:
+            sfx(2, randint(65, 110), 7)
+    speed_bonus = horde_wave * 0.03
+    if speed_bonus > 0.5:
+        speed_bonus = 0.5
+    for z in zombies:
+        if z[2] <= -9000:
+            continue
+        if z[4] > 0:
+            z[4] -= 1
+        if z[5] > 0:
+            z[5] -= 1
+        slow = 1.0
+        if z[6] > 0:
+            z[6] -= 1
+            slow = 0.45
+            if z[6] % 6 < 3:
+                z[4] = 1
+        dx = player.x - z[0]
+        dy = player.y - z[1]
+        dist = math.sqrt(dx * dx + dy * dy)
+        reach = 1.2 if z[3] == 2 else 0.95
+        if dist < reach and z[5] <= 0:
+            if not solid((z[0] + player.x) / 2, (z[1] + player.y) / 2):
+                z[5] = 32
+                horde_hurt_player(ZKINDS[z[3]][2] + randint(-2, 3))
+        if dist > 0.8:
+            # steer downhill on the BFS field; head straight at the
+            # player once sharing a cell
+            tx = player.x
+            ty = player.y
+            cx = int(z[0])
+            cy = int(z[1])
+            if 0 <= cx < MAP_W and 0 <= cy < MAP_H and zfield:
+                best = zfield[cy][cx]
+                if best > 0:
+                    for nx, ny in ((cx + 1, cy), (cx - 1, cy),
+                                   (cx, cy + 1), (cx, cy - 1)):
+                        if 0 <= nx < MAP_W and 0 <= ny < MAP_H:
+                            v = zfield[ny][nx]
+                            if 0 <= v < best:
+                                best = v
+                                tx = nx + 0.5 + z[9]
+                                ty = ny + 0.5 + z[9] * 0.7
+            mx = tx - z[0]
+            my = ty - z[1]
+            md = math.sqrt(mx * mx + my * my)
+            if md > 0.01:
+                spd = (ZKINDS[z[3]][1] + speed_bonus) * slow * dt
+                ox = z[0]
+                oy = z[1]
+                zmove(z, z[0] + mx / md * spd, z[1] + my / md * spd)
+                if z[0] != ox or z[1] != oy:
+                    z[7] += 1
+    # separation so the horde does not stack into one sprite
+    n = len(zombies)
+    for i in range(n):
+        zi = zombies[i]
+        if zi[2] <= -9000:
+            continue
+        for j in range(i + 1, n):
+            zj = zombies[j]
+            if zj[2] <= -9000:
+                continue
+            dx = zj[0] - zi[0]
+            dy = zj[1] - zi[1]
+            d2 = dx * dx + dy * dy
+            if 0 < d2 < 0.3:
+                d = math.sqrt(d2)
+                push = (0.55 - d) * 0.5
+                zmove(zi, zi[0] - dx / d * push, zi[1] - dy / d * push)
+                zmove(zj, zj[0] + dx / d * push, zj[1] + dy / d * push)
+    zombies[:] = [z for z in zombies if z[2] > -9000]
+    # wave clear: heal, fresh loadout roll, breather, next wave
+    if horde_queue <= 0 and not zombies and player.hp > 0:
+        horde_wave += 1
+        horde_queue = horde_wave_count(horde_wave)
+        horde_spawned = 0
+        horde_spawn_timer = 80
+        horde_banner = 100
+        player.hp += 30
+        if player.hp > 100:
+            player.hp = 100
+        roll_loadout()
+        weapon = loadout[0]
+        for i in range(len(WEAPONS)):
+            ammo[i] = WEAPONS[i][9]
+        reload_timer = 0
+        burst_left = 0
+        swap_timer = 0
+        jingle([(523, 6), (659, 6), (784, 9)])
+
+def nearest_zombie(x, y):
+    best = None
+    best_d = 1e9
+    for z in zombies:
+        if z[2] <= -9000:
+            continue
+        dx = z[0] - x
+        dy = z[1] - y
+        d = dx * dx + dy * dy
+        if d < best_d:
+            best_d = d
+            best = z
+    return best
+
 # ---------------------------------------------------------------- link play (engine_link, WallRacerC pattern)
 # Two Thumbys on a USB-C cable. Fixed 10-byte state packets at 15 Hz.
 # Each player is authoritative over their OWN hp and death count:
@@ -1024,7 +1361,43 @@ def render_world():
             col = (WALL_A if side == 0 else WALL_B)[shade]
             draw_column(i * 2, top, h, col, CEIL_RAW, FLOOR_RAW, FLOOR_DARK_RAW, 0)
 
-    if bot.dead <= 0:
+    if mode_horde:
+        # zombies, far to near so nearer ones overlap correctly
+        vis = []
+        for z in zombies:
+            dx = z[0] - player.x
+            dy = z[1] - player.y
+            dist = math.sqrt(dx * dx + dy * dy)
+            if dist <= 0.3:
+                continue
+            ang = math.atan2(dy, dx)
+            diff = (ang - player.a + math.pi) % (2 * math.pi) - math.pi
+            if abs(diff) < FOV_CUR / 2 + 0.3:
+                vis.append((dist, diff, z))
+        vis.sort(key=lambda t: -t[0])
+        for dist, diff, z in vis:
+            screen_x = int((0.5 + diff / FOV_CUR) * 128)
+            size = int(74 / dist * ZKINDS[z[3]][3])
+            if size > 110:
+                size = 110
+            if size < 12:
+                size = 12
+            dcorr = dist * math.cos(diff)
+            bob = (z[7] // 3) % 2
+            base_y = 64 + int(48 / dcorr) + VIEW_SHIFT - bob * (2 if size >= 24 else 1 if size >= 8 else 0)
+            if base_y > 126:
+                base_y = 126
+            cols, shade = ZOMBIE_PALS[z[3]]
+            x0, y0, w, h = draw_sprite(screen_x, base_y, size,
+                                       z[4] > 0, dcorr, ZSPRITE, cols, shade)
+            if z[2] < z[8] and size >= 20:
+                # damage bar over a hurt zombie
+                bw = w // 2
+                fill_rect(screen_x - bw // 2, y0 - 5, bw, 3, BLACK)
+                fw = bw * z[2] // z[8]
+                if fw > 0:
+                    fill_rect(screen_x - bw // 2, y0 - 5, fw, 3, HP_GOOD)
+    elif bot.dead <= 0:
         dx = bot.x - player.x
         dy = bot.y - player.y
         dist = math.sqrt(dx * dx + dy * dy)
@@ -1409,7 +1782,15 @@ def render_gun_and_hud():
         fill_rect(125, 0, 3, 128, RED)
     # HP bars: framed and segmented, the colour drops with health and
     # low health pulses (feedback note: make the health bars look cooler)
-    for (bx0, hpv) in ((4, player.hp), (82, bot.hp)):
+    # horde mode has no single foe: the right bar becomes wave progress
+    if mode_horde:
+        total = horde_wave_count(horde_wave)
+        left = len(zombies) + horde_queue
+        foe_hp = 100 * left // total if total else 0
+        bars = ((4, player.hp), (82, foe_hp))
+    else:
+        bars = ((4, player.hp), (82, bot.hp))
+    for (bx0, hpv) in bars:
         fill_rect(bx0, 119, 44, 7, BLACK)
         fill_rect(bx0, 119, 44, 1, GREY)
         fill_rect(bx0, 125, 44, 1, GREY)
@@ -1431,11 +1812,16 @@ def render_gun_and_hud():
         for seg in range(1, 4):
             fill_rect(bx0 + seg * 11, 120, 1, 5, BLACK)
     draw_text("YOU", 4, 112, 1, GREY)
-    draw_text("FOE", 82, 112, 1, GREY)
-    # score as text
-    draw_text(str(player.score), 52, 4, 1, YELLOW)
-    draw_text("-", 60, 4, 1, WHITE)
-    draw_text(str(bot.score), 68, 4, 1, TEAL)
+    draw_text("HORDE" if mode_horde else "FOE", 82, 112, 1, GREY)
+    if mode_horde:
+        draw_text_centered("WAVE " + str(horde_wave), 4, 1, YELLOW)
+        draw_text_centered("LEFT " + str(len(zombies) + horde_queue)
+                           + "  KILLS " + str(horde_kills), 22, 1, TEAL)
+    else:
+        # score as text
+        draw_text(str(player.score), 52, 4, 1, YELLOW)
+        draw_text("-", 60, 4, 1, WHITE)
+        draw_text(str(bot.score), 68, 4, 1, TEAL)
     # current weapon, bottom centre
     draw_text_centered(WEAPONS[weapon][0], 112, 1, GREY)
     # magazine, bottom right: red when empty, yellow when low
@@ -1461,6 +1847,8 @@ MAP_SELECT = 6
 SETTINGS = 7
 ARMORY = 8
 LOADOUT = 9
+MODE_SELECT = 10
+HORDE_OVER = 11
 state = TITLE
 state_timer = 0
 win_recorded = False
@@ -1507,9 +1895,19 @@ def reset_match():
     pickup_timer = 0
     boost_timer = 0
     last_count = 0
+    if mode_horde:
+        bot.dead = 9999
+        bot.hp = 0
+        # centre spawn: room to kite in every direction (the corner
+        # spawn traps the player against two walls)
+        player.respawn(MAP_W / 2 + 0.5, MAP_H / 2 + 0.5, -1.57)
+        horde_reset()
 
 def to_title():
     global state, crouch, ads, sprint, jump_t, FOV_CUR, VIEW_SHIFT, link_mode
+    global mode_horde, zombies
+    mode_horde = False
+    zombies = []
     if link_mode:
         try:
             engine_link.stop()
@@ -1570,21 +1968,25 @@ try:
                 draw_text_centered("AERO", 19, 3, YELLOW)
                 draw_text_centered("FPS SHOOTER", 40, 1, TEAL)
                 panel(60, 52)
-                draw_text_centered("A VS BOT", 64, 1, WHITE)
+                draw_text_centered("A PLAY", 64, 1, WHITE)
                 draw_text_centered("B LINK PLAY", 73, 1, TEAL)
                 draw_text_centered("LB ARMORY", 82, 1, YELLOW)
                 draw_text_centered("RB SETTINGS", 91, 1, WHITE)
                 draw_text_centered("MENU EXIT", 100, 1, GREY)
-                draw_text_centered("WINS " + str(wins) + " - " + str(losses), 118, 1, GREY)
+                rec = "WINS " + str(wins) + " - " + str(losses)
+                if horde_best > 0:
+                    rec += "  BEST WAVE " + str(horde_best)
+                draw_text_centered(rec, 118, 1, GREY)
                 if engine_io.A.is_just_pressed:
                     link_mode = False
-                    state = MAP_SELECT
+                    state = MODE_SELECT
                 elif engine_io.LB.is_just_pressed:
                     state = ARMORY
                 elif engine_io.RB.is_just_pressed:
                     state = SETTINGS
                 elif engine_io.B.is_just_pressed:
                     link_mode = True
+                    mode_horde = False
                     link_is_host = False
                     host_start_timer = 0
                     link_wait_frames = 0
@@ -1601,6 +2003,32 @@ try:
                     state = LINK_WAIT
                 elif engine_io.MENU.is_just_pressed:
                     running = False
+
+            elif state == MODE_SELECT:
+                render_world()
+                panel(24, 76)
+                draw_text_centered("SELECT MODE", 30, 2, YELLOW)
+                modes = (("VS BOT", "FIRST TO " + str(WIN_SCORE)),
+                         ("ZOMBIE HORDE", "SURVIVE THE WAVES"))
+                for i in range(2):
+                    y = 56 + i * 20
+                    if i == mode_sel:
+                        draw_text(">", 12, y, 1, YELLOW)
+                    draw_text(modes[i][0], 22, y, 1,
+                              YELLOW if i == mode_sel else WHITE)
+                    draw_text(modes[i][1], 22, y + 8, 1, GREY)
+                if horde_best > 0:
+                    draw_text_centered("BEST WAVE " + str(horde_best), 104, 1, TEAL)
+                draw_text_centered("A PICK  B BACK", 114, 1, GREY)
+                if engine_io.UP.is_just_pressed or engine_io.DOWN.is_just_pressed:
+                    mode_sel = 1 - mode_sel
+                    sfx(1, 500, 2)
+                elif engine_io.A.is_just_pressed:
+                    mode_horde = mode_sel == 1
+                    state = MAP_SELECT
+                    sfx(1, 660, 3)
+                elif engine_io.B.is_just_pressed or engine_io.MENU.is_just_pressed:
+                    state = TITLE
 
             elif state == MAP_SELECT:
                 render_world()
@@ -1620,7 +2048,9 @@ try:
                     roll_loadout()
                     loadout_roll = 50
                     state = LOADOUT
-                elif engine_io.B.is_just_pressed or engine_io.MENU.is_just_pressed:
+                elif engine_io.B.is_just_pressed:
+                    state = MODE_SELECT
+                elif engine_io.MENU.is_just_pressed:
                     state = TITLE
 
             elif state == LOADOUT:
@@ -2028,6 +2458,8 @@ try:
 
                     if link_mode:
                         link_play_tick()
+                    elif mode_horde:
+                        horde_tick(dt)
                     elif bot.dead > 0:
                         bot.dead -= 1
                         if bot.dead <= 0:
@@ -2070,11 +2502,18 @@ try:
                         nshots = []
                         for s in shots:
                             step = s[4] * dt
-                            if s[12] == 5 and bot.dead <= 0:
-                                # SEEKER: steer toward the opponent a
-                                # little each tick (homing rocket)
+                            if s[12] == 5 and (mode_horde or bot.dead <= 0):
+                                # SEEKER: steer toward the opponent (or
+                                # nearest zombie) a little each tick
                                 cur = math.atan2(s[3], s[2])
-                                want = math.atan2(bot.y - s[1], bot.x - s[0])
+                                if mode_horde:
+                                    tz = nearest_zombie(s[0], s[1])
+                                    if tz is None:
+                                        want = cur
+                                    else:
+                                        want = math.atan2(tz[1] - s[1], tz[0] - s[0])
+                                else:
+                                    want = math.atan2(bot.y - s[1], bot.x - s[0])
                                 diff = (want - cur + math.pi) % (2 * math.pi) - math.pi
                                 if diff > 0.06:
                                     diff = 0.06
@@ -2089,7 +2528,16 @@ try:
                             s[1] += s[3] * step
                             s[10] += step
                             dead = False
-                            if s[12] == 2 and bot.dead <= 0:
+                            if s[12] == 2 and mode_horde:
+                                for z in zombies:
+                                    if z[2] <= -9000:
+                                        continue
+                                    bdx = z[0] - s[0]
+                                    bdy = z[1] - s[1]
+                                    if bdx * bdx + bdy * bdy < 0.25:
+                                        dead = True  # proximity fuse
+                                        break
+                            elif s[12] == 2 and bot.dead <= 0:
                                 bdx = bot.x - s[0]
                                 bdy = bot.y - s[1]
                                 if bdx * bdx + bdy * bdy < 0.25:
@@ -2111,6 +2559,41 @@ try:
                                 else:
                                     sparks.append([s[0], s[1], 3])
                                     dead = True
+                            elif not dead and s[12] != 2 and mode_horde:
+                                # segment check so fast rounds cannot
+                                # tunnel through a zombie between frames
+                                segx = s[0] - pvx
+                                segy = s[1] - pvy
+                                seg2 = segx * segx + segy * segy
+                                for z in zombies:
+                                    if z[2] <= -9000:
+                                        continue
+                                    r = ZKINDS[z[3]][4]
+                                    if seg2 > 0:
+                                        t = ((z[0] - pvx) * segx
+                                             + (z[1] - pvy) * segy) / seg2
+                                        if t < 0:
+                                            t = 0
+                                        elif t > 1:
+                                            t = 1
+                                    else:
+                                        t = 0
+                                    qx = pvx + segx * t - z[0]
+                                    qy = pvy + segy * t - z[1]
+                                    if qx * qx + qy * qy < r * r:
+                                        dmg = int(s[5] * s[8])
+                                        if s[10] > s[6]:
+                                            f = 1.0 - (1.0 - s[7] / 100.0) * \
+                                                (s[10] - s[6]) / (14.0 - s[6])
+                                            dmg = int(dmg * f)
+                                        if dmg < 1:
+                                            dmg = 1
+                                        hurt_zombie(z, dmg)
+                                        if s[12] == 3:
+                                            z[6] = 75  # SHOCK slow
+                                        sparks.append([s[0], s[1], 3])
+                                        dead = True
+                                        break
                             elif not dead and bot.dead <= 0 and s[12] != 2:
                                 bdx = bot.x - s[0]
                                 bdy = bot.y - s[1]
@@ -2140,7 +2623,17 @@ try:
                                                        s[1] + randint(-6, 6) / 10.0, 4])
                                     pulse_rumble(150, 4)
                                     sfx(2, 70, 8)
-                                    if bot.dead <= 0:
+                                    if mode_horde:
+                                        for z in zombies:
+                                            if z[2] <= -9000:
+                                                continue
+                                            bdx = z[0] - s[0]
+                                            bdy = z[1] - s[1]
+                                            bd = math.sqrt(bdx * bdx + bdy * bdy)
+                                            if bd < 1.7:
+                                                dmg = int(50 * (1.0 - bd / 1.7)) + 8
+                                                hurt_zombie(z, dmg)
+                                    elif bot.dead <= 0:
                                         bdx = bot.x - s[0]
                                         bdy = bot.y - s[1]
                                         bd = math.sqrt(bdx * bdx + bdy * bdy)
@@ -2195,8 +2688,13 @@ try:
                         panel(52, 22)
                         draw_text_centered("DOWN", 56, 2, RED)
                         draw_text_centered(str(player.dead // 30 + 1), 84, 2, WHITE)
+                    if mode_horde and horde_banner > 0:
+                        panel(38, 46)
+                        draw_text_centered("WAVE " + str(horde_wave), 44, 3, RED)
+                        draw_text_centered(WEAPONS[loadout[0]][0] + " + "
+                                           + WEAPONS[loadout[1]][0], 66, 1, TEAL)
 
-                    if player.score >= WIN_SCORE or bot.score >= WIN_SCORE:
+                    if not mode_horde and (player.score >= WIN_SCORE or bot.score >= WIN_SCORE):
                         state = WIN
                         if not win_recorded:
                             win_recorded = True
@@ -2249,6 +2747,27 @@ try:
                         state = COUNTDOWN
                         state_timer = 90
                 elif engine_io.B.is_just_pressed:
+                    to_title()
+
+            elif state == HORDE_OVER:
+                render_world()
+                panel(24, 84)
+                draw_text_centered("YOU DIED", 30, 3, RED)
+                draw_text_centered("WAVE " + str(horde_wave), 54, 2, WHITE)
+                draw_text_centered("KILLS " + str(horde_kills), 70, 1, TEAL)
+                if horde_new_best:
+                    draw_text_centered("NEW BEST WAVE", 80, 1, YELLOW)
+                else:
+                    draw_text_centered("BEST WAVE " + str(horde_best), 80, 1, GREY)
+                draw_text_centered("A RETRY", 92, 1, TEAL)
+                draw_text_centered("B TITLE", 101, 1, GREY)
+                if engine_io.A.is_just_pressed:
+                    roll_loadout()
+                    reset_match()
+                    state = COUNTDOWN
+                    state_timer = 90
+                    jingle([(660, 6), (880, 6)])
+                elif engine_io.B.is_just_pressed or engine_io.MENU.is_just_pressed:
                     to_title()
 finally:
     engine_io.rumble(0)
