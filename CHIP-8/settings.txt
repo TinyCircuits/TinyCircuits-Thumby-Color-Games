@@ -90,32 +90,32 @@ List of known Classic S-CHIP games:
 	Worm 3
 
 List of known games that require quirks set:
-	Game					|Quirks Required
-	------------------------|-----------------
-	Beware of Sn8k!			|"loadstore": true
-	Binding of COSMAC, The	|"clip": true
-	Chipolarium				|"vblank": true
-	Collision Course		|"vblank": false
-	Dodge Catch Shoot		|"jump": false
-	H8 2: Carry Flag		|"clip": true
-	Lady Runner				|"clip": true, "vblank": true
-	Sens8tion				|"loadstore": true
-	Skyward					|"loadstore": true
-	Super NeatBoy			|"clip": true
+	Game                     |Quirks Required
+	-------------------------|-----------------
+	Beware of Sn8k!          |"loadstore": true
+	Binding of COSMAC, The   |"clip": true
+	Chipolarium              |"vblank": true
+	Collision Course         |"vblank": false
+	Dodge Catch Shoot        |"jump": false
+	H8 2: Carry Flag         |"clip": true
+	Lady Runner              |"clip": true, "vblank": true
+	Sens8tion                |"loadstore": true
+	Skyward                  |"loadstore": true
+	Super NeatBoy            |"clip": true
 
 List of known games that use nonstandard fonts:
-	Game						|Font
-	----------------------------|----
-	3D VIP'r Maze				|octo
-	8min						|octo
-	Chipquarium					|octo
-	Clostro						|octo
-	Flip-8						|octo
-	Golf						|octo
-	Octojam 8 Title				|fish
-	Octoma						|fish
-	Ordinary Idle Garden		|fish
-	Patrick's CHIP-8 Challenge	|octo
-	Sneak Surround				|octo
-	Super Octogon				|fish
-	Yasn (Worm)					|octo
+	Game                         |Font
+	-----------------------------|----
+	3D VIP'r Maze                |octo
+	8min                         |octo
+	Chipquarium                  |octo
+	Clostro                      |octo
+	Flip-8                       |octo
+	Golf                         |octo
+	Octojam 8 Title              |fish
+	Octoma                       |fish
+	Ordinary Idle Garden         |fish
+	Patrick's CHIP-8 Challenge   |octo
+	Sneak Surround               |octo
+	Super Octogon                |fish
+	Yasn                         |octo
