@@ -1,0 +1,19 @@
+{
+	"title": "Octopeg",
+	"desc": "Chromatophore\n2015-10-29\n\nPeggle clone for Superchip.\n\nD-pad to aim the launcher, A or R to launch the ball.\n\nDEBUG: L to abort ball and tally pending points immediately.",
+	"tickrate": 200,
+	"colors": {
+		"background": "#113152",
+		"foreground": "#ACD5FF",
+		"bordersound": "#264C74"
+	},
+	"keys": {
+		"up": 5,
+		"down": 8,
+		"left": 7,
+		"right": 9,
+		"a": 6,
+		"l": 4,
+		"r": 6
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"title": "Red October V",
+	"desc": "Kesha\n2018-10-31\n\nA futuristic RPG.\n\nD-pad to move and navigates menus. A confirms and B goes back. At the game over screen, R restarts and L clears save file.\n\nProgress saved to disk.",
+	"tickrate": 10000,
+	"colors": {
+		"background": "#B22D10",
+		"foreground": "#000000",
+		"foreground2": "#FFFF00",
+		"foreground3": "#808000",
+		"borderquiet": "#400000",
+		"bordersound": "#400000"
+	},
+	"keys": {
+		"up": 5,
+		"down": 8,
+		"left": 7,
+		"right": 9,
+		"a": 6,
+		"b": 4,
+		"l": 12,
+		"r": 13
+	}
+}
