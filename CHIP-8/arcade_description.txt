@@ -1,2 +1,25 @@
 CHIP-8
 Plays CHIP-8, S-CHIP and XO-CHIP games.
+
+An interpreter for the classic 1970s virtual console and its
+descendants: original CHIP-8, S-CHIP (the HP 48 extension, with
+hi-res graphics and scrolling) and Octo's XO-CHIP (colour planes,
+64 KB of memory and sampled sound). Comes with five sample games,
+one for each platform profile. Drop your own .ch8, .sc8, .xo8 or
+.c8 files into the roms folder.
+
+Each game can have an optional config file to set its title,
+description, platform, speed, colours, quirks, font and button
+mapping. See readme.txt for the format.
+
+Menu Controls:
+  - D-pad: scroll the game list
+  - A button: open a game's details, then play
+  - B button: back / quit
+  - Right bumper: favorite / unfavorite
+
+Game Controls:
+  - Set per game in its config file
+  - Menu button: return to the game list
+
+Author: ThatBum
