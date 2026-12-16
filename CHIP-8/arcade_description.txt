@@ -1,6 +1,10 @@
 CHIP-8
 Plays CHIP-8, S-CHIP and XO-CHIP games.
 
+Note: This program will NOT run in the Thumby Color Simulator.
+For a simulator build, please see:
+https://github.com/ThatBum/chip-8/tree/main/simbuild
+
 An interpreter for the classic 1970s virtual console and its
 descendants: original CHIP-8, S-CHIP (the HP 48 extension, with
 hi-res graphics and scrolling) and Octo's XO-CHIP (colour planes,
