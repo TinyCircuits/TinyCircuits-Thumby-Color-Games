@@ -1,9 +1,5 @@
 CHIP-8 / S-CHIP / XO-CHIP for Thumby Color
 
-Note: This program will NOT run in the Thumby Color Simulator. For a
-simulator build, please see:
-https://github.com/ThatBum/chip-8/tree/main/simbuild
-
 -----ROMS------
 Put ROMs in the roms folder. Accepts .ch8 .sc8 .xo8 and .c8.
 
