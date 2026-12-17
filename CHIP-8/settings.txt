@@ -4,118 +4,117 @@ CHIP-8 / S-CHIP / XO-CHIP for Thumby Color
 Apply all of these settings for a listed game.
 
 List of known Modern CHIP-8 games:
-	1D Cellular Automata
-	8CE Attourny - Disc 1
-	8CE Attourny - Disc 2
-	8CE Attourny - Disc 3
-	Br8kout
-	Carbon8
-	Cave Explorer
-	Chip-8 Calculator
-	ChipWar
-	Danm8ku
-	down8
-	Bad Kaiju Ju
-	F-Chip8 Racing
-	Falling Ghosts
-	Fencing
-	Flight Runner
-	Fuse
-	Ghost Escape
-	Glitch Ghost
-	Horse World Online
-	InvisibleMan
-	Masquer8
-	Mastermind
-	Mato8
-	Mini Lights Out
-	Octo Rancher
-	Octo: a Chip 8 Story
-	Octojam 2 Title
-	Octojam 3 Title
-	Octojam 4 Title
-	Octojam 5 Title
-	Octojam 6 Title
-	Octojam 7 Title
-	Octojam 8 Title
-	Octojam 10 Title
-	Octris
-	Outlaw
-	Pet Dog
-	Piper
-	Pumpkin Dreess Up
-	RPS
-	Slippery Slope
-	Snek
-	Space Racer
-	Spacejam!
-	Spock Paper Scissors
-	Super Pong
-	Tank!
-	Tick
-	TOMB STON TIPP
+    1D Cellular Automata
+    8CE Attourny - Disc 1
+    8CE Attourny - Disc 2
+    8CE Attourny - Disc 3
+    Br8kout
+    Carbon8
+    Cave Explorer
+    Chip-8 Calculator
+    ChipWar
+    Danm8ku
+    down8
+    Bad Kaiju Ju
+    F-Chip8 Racing
+    Falling Ghosts
+    Fencing
+    Flight Runner
+    Fuse
+    Ghost Escape
+    Glitch Ghost
+    Horse World Online
+    InvisibleMan
+    Masquer8
+    Mastermind
+    Mato8
+    Mini Lights Out
+    Octo Rancher
+    Octo: a Chip 8 Story
+    Octojam 2 Title
+    Octojam 3 Title
+    Octojam 4 Title
+    Octojam 5 Title
+    Octojam 6 Title
+    Octojam 7 Title
+    Octojam 8 Title
+    Octojam 10 Title
+    Octris
+    Outlaw
+    Pet Dog
+    Piper
+    Pumpkin Dreess Up
+    RPS
+    Slippery Slope
+    Snek
+    Space Racer
+    Spacejam!
+    Spock Paper Scissors
+    Super Pong
+    Tank!
+    Tick
+    TOMB STON TIPP
 
 List of known Classic S-CHIP games:
-	3D VIP'r Maze (S-CHIP)
-	Alien
-	Ant
-	Blinky (CHIP-8 version)
-	Blinky (S-CHIP)
-	BMP Viewer
-	C8SALT logo
-	Car
-	Connect 4
-	Dodge Catch Shoot
-	Dragon1
-	Dragon2
-	Field!
-	Hex Mixt
-	Joust
-	Keypad Test
-	Loopz
-	Mines
-	Piper (SCHIP)
-	ROBOT
-	Rocket Launch
-	Sokoban
-	Space Invaders
-	Spacefig
-	Square
-	Stars
-	Super Astro Dodge
-	SuperWorm V4
-	The Rude Street
-	Tic-Tac-Toe
-	Uboat
-	Worm 3
+    3D VIP'r Maze (S-CHIP)
+    Alien
+    Ant
+    Blinky (S-CHIP)
+    BMP Viewer
+    C8SALT logo
+    Car
+    Connect 4
+    Dodge Catch Shoot
+    Dragon1
+    Dragon2
+    Field!
+    Hex Mixt
+    Joust
+    Keypad Test
+    Loopz
+    Mines
+    Piper (SCHIP)
+    ROBOT
+    Rocket Launch
+    Sokoban
+    Space Invaders
+    Spacefig
+    Square
+    Stars
+    Super Astro Dodge
+    SuperWorm V4
+    The Rude Street
+    Tic-Tac-Toe
+    Uboat
+    Worm 3
 
 List of known games that require quirks set:
-	Game                     |Quirks Required
-	-------------------------|-----------------
-	Beware of Sn8k!          |"loadstore": true
-	Binding of COSMAC, The   |"clip": true
-	Chipolarium              |"vblank": true
-	Collision Course         |"vblank": false
-	Dodge Catch Shoot        |"jump": false
-	H8 2: Carry Flag         |"clip": true
-	Lady Runner              |"clip": true, "vblank": true
-	Sens8tion                |"loadstore": true
-	Skyward                  |"loadstore": true
-	Super NeatBoy            |"clip": true
+    Game                     |Quirks Required
+    -------------------------|-----------------
+    Beware of Sn8k!          |"loadstore": true
+    Binding of COSMAC, The   |"clip": true
+    Chipolarium              |"vblank": true
+    Collision Course         |"vblank": false
+    Dodge Catch Shoot        |"jump": false
+    H8 2: Carry Flag         |"clip": true
+    Lady Runner              |"clip": true, "vblank": true
+    Sens8tion                |"loadstore": true
+    Skyward                  |"loadstore": true
+    Super NeatBoy            |"clip": true
 
 List of known games that use nonstandard fonts:
-	Game                         |Font
-	-----------------------------|----
-	3D VIP'r Maze                |octo
-	8min                         |octo
-	Chipquarium                  |octo
-	Clostro                      |octo
-	Flip-8                       |octo
-	Golf                         |octo
-	Octojam 8 Title              |fish
-	Octoma                       |fish
-	Ordinary Idle Garden         |fish
-	Patrick's CHIP-8 Challenge   |octo
-	Sneak Surround               |octo
-	Super Octogon                |fish
-	Yasn                         |octo
+    Game                         |Font
+    -----------------------------|----
+    3D VIP'r Maze                |octo
+    8min                         |octo
+    Chipquarium                  |octo
+    Clostro                      |octo
+    Flip-8                       |octo
+    Golf                         |octo
+    Octojam 8 Title              |fish
+    Octoma                       |fish
+    Ordinary Idle Garden         |fish
+    Patrick's CHIP-8 Challenge   |octo
+    Sneak Surround               |octo
+    Super Octogon                |fish
+    Yasn                         |octo
