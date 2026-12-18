@@ -24,6 +24,6 @@ Menu Controls:
 
 Game Controls:
   - Set per game in its config file
-  - Menu button: return to the game list
+  - Menu button: hold to return to the game list
 
 Author: ThatBum
