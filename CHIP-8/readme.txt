@@ -100,11 +100,8 @@ colors    "#RRGGBB" values. Give any or all of them. Screen border shows
           bordersound while a sound is playing and borderquiet
           otherwise.
           CHIP-8 and S-CHIP ignore foreground2 and foreground3.
-          Many games use custom colors; they may look ugly with the
-          defaults.
-          D-pad up/down in Fn mode cycles through the config's colors
-          (if it has any) and Octo's six presets: Octo Classic, LCD,
-          Hot Dog, Gray, CGA 0 and CGA 1. Not saved.
+          Many XO-CHIP games use custom colors; they may look ugly with
+          the defaults.
           These default colors are from Octo Classic.
               Name        |Default
               ------------|-------
@@ -114,6 +111,12 @@ colors    "#RRGGBB" values. Give any or all of them. Screen border shows
               foreground3 |#662200
               borderquiet |#000000
               bordersound |#FFAA00
+
+palette   Select from six preset palettes. Accepts octoclassic, lcd,
+          hotdog, gray, cga0 and cga1. Overrides any color settings.
+          In Fn mode, D-pad up/down cycles through these presets and
+          its config colors if it has any.
+          Default: None.
 
 quirks    Over the years some games were built against interpreters that
           had bugs, undocumented behavior, or unusual implementation
