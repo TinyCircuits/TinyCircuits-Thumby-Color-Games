@@ -12,9 +12,9 @@ Game list   A select
 Ingame      Short press MENU toggle Fn mode
             Long press MENU return to list
 
-Fn Mode     D-pad up/down cycle palette
+Fn Mode     D-pad up/down increase/decrease tickrate
+            D-pad left/right cycle palette
             A toggle performance counter
-            L/R decrease/increase tickrate
             Toggle Fn mode again to return to game
 
 ------CONFIG FILE FORMAT------
@@ -70,7 +70,7 @@ desc      Text for the details page. \n starts a new line. Escape quotes
 
 tickrate  Instructions per frame (60 frames/s).
           These are reasonable defaults for each platform but may need
-          adjustment. See PERF COUNTER.
+          adjustment. See FN MODE.
               Platform        |Default
               ----------------|-------
               CHIP-8 Classic  |15
@@ -114,8 +114,6 @@ colors    "#RRGGBB" values. Give any or all of them. Screen border shows
 
 palette   Select from six preset palettes. Accepts octoclassic, lcd,
           hotdog, gray, cga0 and cga1. Overrides any color settings.
-          In Fn mode, D-pad up/down cycles through these presets and
-          its config colors if it has any.
           Default: None.
 
 quirks    Over the years some games were built against interpreters that
@@ -137,7 +135,7 @@ font      Which system font to use. Accepts octo, vip, hp48 or fish.
               S-CHIP Modern   |octo
               XO-CHIP         |octo
 
-------PERF COUNTER------
+------FN MODE------
 In Fn mode, A toggles the performance counter. This is useful for
 dialing in a tickrate for a given game.
 
@@ -162,13 +160,15 @@ IDLE  Percent of the busiest frame of each second that the game spends
       the tickrate *is* the speed. Set to user taste, or leave at the
       default.
 
-In Fn mode, L and R decrease and increase the tickrate. Starts at what's
-in the config file, or the platform default if there isn't one. Setting
-lost on game exit; this feature is intended for testing. To keep a
-tickrate, put it in the config file.
-
+In Fn mode, D-pad up and D-pad down increase and decrease the tickrate.
+Starts at what's in the config file, or the platform default if there
+isn't one. Setting lost on game exit; this feature is intended for
+testing. To keep a tickrate, put it in the config file.
 Use gameplay to test tickrate; title screens or the game waiting on user
 input will not be accurate.
+
+In Fn mode, D-pad left/right cycles through palette presets and the game's
+config colors if it has any. Not saved.
 
 ------SAVES------
 Data that an S-CHIP or XO-CHIP game stores in the flag registers is kept
