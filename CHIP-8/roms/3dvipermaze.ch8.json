@@ -1,19 +1,19 @@
 {
-	"title": "3D Viper Maze",
-	"desc": "Timendus\n2020-10-27\n\nAn homage to the Sinclair ZX81 game 3D Monster Maze. Your challenge, if you accept it: to find the exit in each maze, while collecting all the coins, in a series of ever more difficult puzzles.\n\nD-pad to move. A for map.",
-	"tickrate": 500,
-	"colors": {
-		"background": "#996600",
-		"foreground": "#FFCC00",
-		"foreground2": "#FF6600",
-		"foreground3": "#662200",
-		"bordersound": "#FFAA00"
-	},
-	"keys": {
-		"up": 5,
-		"down": 8,
-		"left": 7,
-		"right": 9,
-		"a": 1
-	}
+  "title": "3D Viper Maze",
+  "desc": "Timendus\n2020-10-27\n\nAn homage to the Sinclair ZX81 game 3D Monster Maze. Your challenge, if you accept it: to find the exit in each maze, while collecting all the coins, in a series of ever more difficult puzzles.\n\nD-pad to move. A for map.",
+  "tickrate": 500,
+  "colors": {
+    "background": "#996600",
+    "foreground": "#FFCC00",
+    "foreground2": "#FF6600",
+    "foreground3": "#662200",
+    "bordersound": "#FFAA00"
+  },
+  "keys": {
+    "up": 5,
+    "down": 8,
+    "left": 7,
+    "right": 9,
+    "a": 1
+  }
 }
