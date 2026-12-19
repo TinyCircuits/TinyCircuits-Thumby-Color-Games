@@ -1,9 +1,16 @@
 CHIP-8 / S-CHIP / XO-CHIP for Thumby Color
 
------ROMS------
+------0. CONTENTS------
+  1. ROMS                 6. PERF COUNTER
+  2. USER INTERFACE       7. SAVES
+  3. CONFIG FILES         8. QUIRKS
+  4. CONFIG FILE VALUES   9. REFERENCE
+  5. PLATFORMS
+
+------1. ROMS------
 Put ROMs in the roms folder. Accepts .ch8 .sc8 .xo8 and .c8.
 
-------USER INTERFACE------
+------2. USER INTERFACE------
 Game list   A select
             B back/quit
             D-pad up/down scroll
@@ -12,34 +19,30 @@ Game list   A select
 Ingame      Short press MENU toggle Fn mode
             Long press MENU return to list
 
-Fn Mode     D-pad up/down increase/decrease tickrate
-            D-pad left/right cycle palette
+Fn Mode     D-pad up/down increase/decrease tickrate, not saved
+            D-pad left/right cycle palette, not saved
             A toggle performance counter
             Toggle Fn mode again to return to game
 
-------CONFIG FILES------
+------3. CONFIG FILES------
 One file for each ROM: foo.ch8.json applies to foo.ch8. Every value (and
 the config file itself) is optional.
-See REFERENCE for a sample config file.
+See 9. REFERENCE for a sample config file.
 
-------CONFIG FILE VALUES------
+------4. CONFIG FILE VALUES------
 title     Name in the list. Default: file name.
 
 platform  Auto, CHIP-8 Classic, CHIP-8 Modern, S-CHIP Classic, S-CHIP
           Modern or XO-CHIP.
           Modern games and XO-CHIP games target the Octo IDE. Classic
-          games target real hardware.
-          CHIP-8 games and low-res mode of S-CHIP and XO-CHIP have 2x
-          scaling so they fill the screen.
-          Auto attempts to detect what platform the game is intended for
-          based on the presence of extended opcodes and ROM size. Games
-          that precompute their jumps can fool it; use manual selection
-          in this case.
-          Auto cannot detect if a game is Classic or Modern; it defaults
-          to Classic for CHIP-8 games and Modern for S-CHIP games. If a
-          game is not running correctly, try switching from Classic to
-          Modern or vice versa. See settings.txt for games known to need
-          manual platform selection.
+          games target real hardware. CHIP-8 games and low-res mode of
+          S-CHIP and XO-CHIP have 2x scaling so they fill the screen.
+          Auto guesses at what platform a game is intended for. It can't
+          detect if a game is Classic or Modern; defaults are Classic
+          for CHIP-8 games and Modern for S-CHIP games. If a game is not
+          running correctly, try switching from Classic to Modern or
+          vice versa. See settings.txt for games known to need manual
+          platform selection.
           Default: Auto
 
 desc      Text for the details page. \n starts a new line. Escape quotes
@@ -47,15 +50,9 @@ desc      Text for the details page. \n starts a new line. Escape quotes
           Default: "No information available."
 
 tickrate  Instructions per frame (60 frames/s).
-          These are reasonable defaults for each platform but may need
-          adjustment. See FN MODE.
-              Platform        |Default
-              ----------------|-------
-              CHIP-8 Classic  |15
-              CHIP-8 Modern   |15
-              S-CHIP Classic  |30
-              S-CHIP Modern   |100
-              XO-CHIP         |1000
+          The platform defaults are reasonable estimates but may need
+          adjustment. See 6. PERF COUNTER.
+          Default: See 5. PLATFORMS.
 
 keys      Buttons: up down left right a b l r. Values are keypad keys:
           0-15 ("a"-"f" in quotes also works).
@@ -100,61 +97,49 @@ quirks    Over the years some games were built against interpreters that
           choices. Quirks are essentially a way of selecting which
           historical interpretation a particular game expects. See
           settings.txt for games known to need quirks set.
-          Default: the platform's quirks (see QUIRKS).
+          Default: See 5. PLATFORMS.
 
 font      Which system font to use. Accepts octo, vip, hp48 or fish.
           fish is a font from a Windows interpreter called Fish 'N'
           Chips; a few games call for it. See settings.txt for which
           ones.
-              Platform        |Default
-              ----------------|-------
-              CHIP-8 Classic  |vip
-              CHIP-8 Modern   |octo
-              S-CHIP Classic  |hp48
-              S-CHIP Modern   |octo
-              XO-CHIP         |octo
+          Default: See 5. PLATFORMS.
 
-------FN MODE------
+------5. PLATFORMS------
+  Platform        |Tickrate |Font |Quirks set to true
+  ----------------|---------|-----|-------------------------
+  CHIP-8 Classic  |15       |vip  |clip logic vblank
+  CHIP-8 Modern   |15       |octo |none
+  S-CHIP Classic  |30       |hp48 |clip jump loadstore shift
+  S-CHIP Modern   |100      |octo |none
+  XO-CHIP         |1000     |octo |none
+
+------6. PERF COUNTER------
 In Fn mode, A toggles the performance counter. This is useful for
 dialing in a tickrate for a given game.
 
-FPS   Frames per second. If this goes below 60, the RP2350 is maxed out.
-      Decrease tickrate.
+FPS   Frames per second. Below 60, the RP2350 is maxed out.
+      Lower tickrate.
+CPU   CPU usage: how much headroom is left for more tickrate.
+IDLE  How long the game waits on the delay timer or a key, in
+      the busiest frame of each second.
+        0%       The game wants more speed. Raise tickrate.
+        over 50% You can lower tickrate to save battery.
+        N% SYNC  Locked to the frame rate (vblank quirk). More
+                 tickrate won't help.
+        N/A      The game never waits, so tickrate is its
+                 speed. Set it to taste.
 
-CPU   CPU usage. This shows you how much headroom you have to increase
-      tickrate. If it's approaching 100%, you are running out of
-      available processing power.
-
-IDLE  Percent of the busiest frame of each second that the game spends
-      waiting, on the delay timer or for a key. If this is zero, the
-      game is using every cycle it can get and wants more. Increase
-      tickrate.
-      If IDLE is above ~50%, you can lower tickrate if you want. It will
-      save some battery.
-      Games that are synced to framerate (the vblank quirk) will show
-      NN% SYNC. If a vblank game is slow and SYNC is high, more tickrate
-      won't help. That's just how the game is.
-      Older games that don't wait at all will show N/A IDLE. For these
-      games, the tickrate *is* the game speed. Set to user taste, or
-      leave at the default.
-
-In Fn mode, D-pad up and D-pad down increase and decrease the tickrate.
-Starts at what's in the config file, or the platform default if there
-isn't one. Setting lost on game exit; this feature is intended for
-testing. To keep a tickrate, put it in the config file.
-Use gameplay to test tickrate; title screens or the game waiting on user
+Use gameplay to test tickrate. Title screens or the game waiting on user
 input will not be accurate.
 
-In Fn mode, D-pad left/right cycles through palette presets and the game's
-config colors if it has any. Not saved.
-
-------SAVES------
+------7. SAVES------
 Data that an S-CHIP or XO-CHIP game stores in the flag registers is kept
 in roms/foo.ch8.sav. Delete that file to clear it.
 
 Favorites are kept in c8app.sav. Invalid or missing ROMs are removed.
 
-------QUIRKS------
+------8. QUIRKS------
 Only set these if you know what you're doing. Try changing "platform"
 first before setting quirks. For more information, see Octo's
 documentation.
@@ -181,19 +166,7 @@ documentation.
   vforder   |the carry or borrow flag wins when the destination is
             |VF
 
-Only the Classic platforms have any of the quirks set by default.
-These are their settings:
-  Setting   |CHIP-8 Classic |S-CHIP Classic
-  ----------|---------------|--------------
-  clip      |true           |true
-  jump      |false          |true
-  loadstore |false          |true
-  logic     |true           |false
-  shift     |false          |true
-  vblank    |true           |false
-  vforder   |false          |false
-
-------REFERENCE------
+------9. REFERENCE------
 Here is Octo's keymap compared to the CHIP-8's hexadecimal keypad and
 its decimal equivalent. This is useful for writing config files if the
 game or instructions reference Octo keys.
