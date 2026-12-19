@@ -1,5 +1,4 @@
 CHIP-8
-Plays CHIP-8, S-CHIP and XO-CHIP games.
 
 Note: This program will NOT run in the Thumby Color Simulator.
 For a simulator build, please see:
@@ -13,8 +12,8 @@ one for each platform profile. Drop your own .ch8, .sc8, .xo8 or
 .c8 files into the roms folder.
 
 Each game can have an optional config file to set its title,
-description, platform, speed, colours, quirks, font and button
-mapping. See readme.txt for the format.
+description, platform, speed, palette, colors, quirks, font and
+button mapping. See readme.txt for the format.
 
 Menu Controls:
   - D-pad: scroll the game list
