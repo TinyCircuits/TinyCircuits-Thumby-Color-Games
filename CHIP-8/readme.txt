@@ -74,9 +74,14 @@ keys      Buttons: up down left right a b l r. Values are keypad keys:
               l     |1
               r     |2
 
+palette   Select from six preset palettes. Accepts octoclassic, lcd,
+          hotdog, gray, cga0 and cga1.
+          Default: None.
+
 colors    "#RRGGBB" values. Give any or all of them. Screen border shows
           bordersound while a sound is playing and borderquiet
           otherwise.
+          If a palette is set, set colors selectively override it.
           CHIP-8 and S-CHIP ignore foreground2 and foreground3.
           Many XO-CHIP games use custom colors; they may look ugly with
           the defaults.
@@ -89,10 +94,6 @@ colors    "#RRGGBB" values. Give any or all of them. Screen border shows
               foreground3 |#662200
               borderquiet |#000000
               bordersound |#FFAA00
-
-palette   Select from six preset palettes. Accepts octoclassic, lcd,
-          hotdog, gray, cga0 and cga1. Overrides any color settings.
-          Default: None.
 
 quirks    Over the years some games were built against interpreters that
           had bugs, undocumented behavior, or unusual implementation
