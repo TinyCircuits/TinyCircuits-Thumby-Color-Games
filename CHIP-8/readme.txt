@@ -17,32 +17,10 @@ Fn Mode     D-pad up/down increase/decrease tickrate
             A toggle performance counter
             Toggle Fn mode again to return to game
 
-------CONFIG FILE FORMAT------
+------CONFIG FILES------
 One file for each ROM: foo.ch8.json applies to foo.ch8. Every value (and
 the config file itself) is optional.
-
-Sample config file:
-
-{
-  "title": "Title",
-  "platform": "S-CHIP Classic",
-  "desc": "Author\nYYYY-MM-DD\n\nWhat it is\n\nControls\n\netc...",
-  "tickrate": 50,
-  "keys": {
-    "left": 7,
-    "right": 9
-  },
-  "colors": {
-    "background": "#BADA55",
-    "foreground": "#BEEFED",
-    "borderquiet": "#DECAFF",
-    "bordersound": "#C0FFEE"
-  },
-  "quirks": {
-    "loadstore": true
-  },
-  "font": "fish"
-}
+See REFERENCE for a sample config file.
 
 ------CONFIG FILE VALUES------
 title     Name in the list. Default: file name.
@@ -214,13 +192,38 @@ These are their settings:
   vblank    |true           |false
   vforder   |false          |false
 
-------ETC------
-For reference, here is Octo's keymap compared to the CHIP-8's
-hexadecimal keypad and its decimal equivalent. This is useful for
-writing config files if the game or instructions reference Octo keys.
+------REFERENCE------
+Here is Octo's keymap compared to the CHIP-8's hexadecimal keypad and
+its decimal equivalent. This is useful for writing config files if the
+game or instructions reference Octo keys.
   Octo    |CHIP-8   |Decimal
   --------|---------|-----------
   1 2 3 4 | 1 2 3 C | 1  2  3 12
   Q W E R | 4 5 6 D | 4  5  6 13
   A S D F | 7 8 9 E | 7  8  9 14
   Z X C V | A 0 B F | 10 0 11 15
+
+Sample config file:
+
+{
+  "title": "Title",
+  "platform": "S-CHIP Classic",
+  "desc": "Author\nYYYY-MM-DD\n\nWhat it is\n\nControls\n\netc...",
+  "tickrate": 50,
+  "keys": {
+    "left": 7,
+    "right": 9,
+    "l": 7,
+    "r": 9
+  },
+  "colors": {
+    "background": "#787878",
+    "foreground": "#FF6600",
+    "borderquiet": "#787878",
+    "bordersound": "#FFFFFF"
+  },
+  "quirks": {
+    "loadstore": true
+  },
+  "font": "fish"
+}
