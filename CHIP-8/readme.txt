@@ -153,12 +153,11 @@ IDLE  Percent of the busiest frame of each second that the game spends
       If IDLE is above ~50%, you can lower tickrate if you want. It will
       save some battery.
       Games that are synced to framerate (the vblank quirk) will show
-      n% SYNC. They can still be starved for cycles, but cannot go past
-      100% speed. If a vblank game is slow and SYNC is high, more
-      tickrate won't help. That's just how the game is.
-      Games that don't wait at all will show N/A IDLE. For these games,
-      the tickrate *is* the speed. Set to user taste, or leave at the
-      default.
+      NN% SYNC. If a vblank game is slow and SYNC is high, more tickrate
+      won't help. That's just how the game is.
+      Older games that don't wait at all will show N/A IDLE. For these
+      games, the tickrate *is* the game speed. Set to user taste, or
+      leave at the default.
 
 In Fn mode, D-pad up and D-pad down increase and decrease the tickrate.
 Starts at what's in the config file, or the platform default if there

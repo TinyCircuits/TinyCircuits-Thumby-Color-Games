@@ -103,8 +103,8 @@ List of known games that require quirks set:
   Super NeatBoy           |"clip": true
 
 List of known games that use nonstandard fonts:
-  Game                         |Font
-  -----------------------------|----
+  Game                        |Font
+  ----------------------------|----
   3D VIP'r Maze               |octo
   8min                        |octo
   Chipquarium                 |octo
