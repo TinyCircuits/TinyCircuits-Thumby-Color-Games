@@ -1,0 +1,19 @@
+{
+  "title": "Glitch Ghost",
+  "platform": "CHIP-8 Modern",
+  "desc": "JackieKircher\n2014-10-29\n\nGlitch ghost is all alone in the cemetery, please help them make some friends by turning the trespassing humans into new ghosts!\n\nD-pad to move. A or R to haunt and advance dialog.\n\nDEBUG: L to skip intro animatic.",
+  "tickrate": 200,
+  "colors": {
+    "background": "#555555",
+    "foreground": "#FFFFFF"
+  },
+  "keys": {
+    "up": 5,
+    "down": 8,
+    "left": 7,
+    "right": 9,
+    "a": 6,
+    "l": 12,
+    "r": 6
+  }
+}

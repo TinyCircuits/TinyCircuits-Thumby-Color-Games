@@ -1,0 +1,20 @@
+{
+  "title": "Blinky (hi-res)",
+  "platform": "S-CHIP Classic",
+  "desc": "Hans Christian Egeberg\n1991-08-18\n\nBlinky is a clone of the famous game Pacman, ported to CHIP-8. You have to collect all the dots, evading the ghosts! The game keeps score of the number of dots you have collected.\n\nMove with D-pad. Press A or R to continue at the game over screen.\n\nDEBUG: Hold L to pause the game.",
+  "tickrate": 15,
+  "colors": {
+    "background": "#000000",
+    "foreground": "#FFFFFF",
+    "bordersound": "#000000"
+  },
+  "keys": {
+    "up": 3,
+    "down": 6,
+    "left": 7,
+    "right": 8,
+    "a": 15,
+    "r": 15,
+    "l": 1
+  }
+}

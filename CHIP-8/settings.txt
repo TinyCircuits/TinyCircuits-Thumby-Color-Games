@@ -1,0 +1,143 @@
+CHIP-8 / S-CHIP / XO-CHIP for Thumby Color
+
+------GAME SETTINGS------
+Apply all of these settings for a listed game.
+
+List of known Modern CHIP-8 games:
+  1D Cellular Automata
+  8CE Attourny - Disc 1
+  8CE Attourny - Disc 2
+  8CE Attourny - Disc 3
+  8min
+  Br8kout
+  Carbon8
+  Cave Explorer
+  Chip-8 Calculator
+  CHIP-8 Snake (zyogram)
+  ChipWar
+  Clostro
+  Danm8ku
+  Dodge Catch Shoot
+  down8
+  Bad Kaiju Ju
+  Elite International Golf
+  F-Chip8 Racing
+  Falling Ghosts
+  Fencing
+  Flight Runner
+  Fuse
+  Ghost Escape
+  Glitch Ghost
+  Golf
+  Horse World Online
+  Labyrinthine
+  m8ze
+  Masquer8
+  Mastermind
+  Mato8
+  Octo Lander
+  Octo Rancher
+  Octo: a Chip 8 Story
+  Octojam 2 Title
+  Octojam 3 Title
+  Octojam 4 Title
+  Octojam 5 Title
+  Octojam 6 Title
+  Octojam 7 Title
+  Octojam 8 Title
+  Octojam 10 Title
+  Octris
+  Only the Good Die Neil Young
+  Outlaw
+  Pet Dog
+  Piper
+  Pumpkin Dreess Up
+  RPS
+  Slippery Slope
+  Sneak Surround
+  Snek
+  Space Racer
+  Spacejam!
+  Spock Paper Scissors
+  Super Pong
+  Tank!
+  Tick
+  TOMB STON TIPP
+
+List of known Classic S-CHIP games:
+  3D VIP'r Maze (S-CHIP)
+  Alien
+  Ant
+  Applejak
+  Blinky (hi-res)
+  Blinky (low-res)
+  BMP Viewer
+  Bulb
+  C8SALT logo
+  Car
+  Chipolarium
+  Connect 4
+  Dragon1
+  Dragon2
+  Field!
+  Hex Mixt
+  Joust
+  Keypad Test
+  Loopz
+  Mines
+  Piper (SCHIP)
+  ROBOT
+  Rocket Launch
+  Sokoban
+  Space Invaders
+  Spacefig
+  Squad
+  Square
+  Stars
+  Super Astro Dodge
+  Super Octogon
+  SuperWorm V4
+  Tic-Tac-Toe
+  Turm8
+  Uboat
+  Worm 3
+
+List of known games that require quirks set:
+  Game                      |Quirks Required
+  --------------------------|-----------------
+  8min                      |"clip": true
+  Akahad                    |"clip": true
+  AKIR8                     |"clip": true
+  Beware of Sn8k!           |"clip": true, "loadstore": true
+  Binding of COSMAC, The    |"clip": true
+  C8SALT logo               |"jump": false
+  Clostro                   |"clip": true, "shift": true
+  Collision Course          |"loadstore": true, "logic": false,
+                            |"shift": true, "vblank": false
+  Dodge Catch Shoot         |"clip": true, "loadstore": true
+  Fest                      |"clip": true, "jump": true,
+                            |"loadstore": true, "shift": true
+  H8 2: Carry Flag          |"clip": true
+  Octo Space Program        |"clip": true
+  Octoma                    |"loadstore": true
+  Patrick's CHIP-8 Challenge|"logic": false
+  Sens8tion                 |"loadstore": true
+  Skyward                   |"loadstore": true
+  Super NeatBoy             |"clip": true
+  Yasn                      |"vblank": false
+
+List of known games that use nonstandard fonts:
+  Game                        |Font
+  ----------------------------|----
+  Bulb                        |octo
+  Chip-8 Calculator           |vip
+  Chipolarium                 |octo
+  Chipquarium                 |octo
+  infinibr8kr                 |hp48
+  Labyrinthine                |vip
+  Mini Lights Out             |octo
+  Octojam 8 Title             |fish
+  Ordinary Idle Garden        |fish
+  Patrick's CHIP-8 Challenge  |octo
+  Squad                       |octo
+  Super Octogon               |fish
