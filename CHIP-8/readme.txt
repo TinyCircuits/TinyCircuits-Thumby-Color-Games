@@ -12,16 +12,18 @@ Put ROMs in the roms folder. Accepts .ch8 .sc8 .xo8 and .c8.
 
 ------2. USER INTERFACE------
 Game list   A select
-            B back/quit
+            MENU back/quit
             D-pad up/down scroll
-            R favorite/unfavorite
+            B favorite/unfavorite
 
 Ingame      Short press MENU toggle Fn mode
             Long press MENU return to list
 
-Fn Mode     D-pad up/down increase/decrease tickrate, not saved
-            D-pad left/right cycle palette, not saved
+Fn Mode     D-pad up/down increase/decrease tickrate
+            D-pad left/right cycle palette
             A toggle performance counter
+            B toggle vibration
+            All settings applied to current session only
             Toggle Fn mode again to return to game
 
 ------3. CONFIG FILES------
@@ -91,6 +93,11 @@ colors    "#RRGGBB" values. Give any or all of them. Screen border shows
               foreground3 |#662200
               borderquiet |#000000
               bordersound |#FFAA00
+
+vibration Set to true to enable haptic feedback while bordersound is
+          showing. Works even if bordersound and borderquiet are the
+          same color. Not recommended for games with music.
+          Default: false
 
 quirks    Over the years some games were built against interpreters that
           had bugs, undocumented behavior, or unusual implementation
@@ -196,6 +203,7 @@ Sample config file:
     "borderquiet": "#787878",
     "bordersound": "#FFFFFF"
   },
+  "vibration": true,
   "quirks": {
     "loadstore": true
   },

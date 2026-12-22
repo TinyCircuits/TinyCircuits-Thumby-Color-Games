@@ -18,11 +18,12 @@ button mapping. See readme.txt for the format.
 Menu Controls:
   - D-pad: scroll the game list
   - A button: open a game's details, then play
-  - B button: back / quit
-  - Right bumper: favorite / unfavorite
+  - MENU button: back / quit
+  - B button: favorite / unfavorite
 
 Game Controls:
   - Set per game in its config file
-  - Menu button: hold to return to the game list
+  - Short press MENU button: Fn mode (see readme.txt)
+  - Long press MENU button: hold to return to the game list
 
 Author: ThatBum
