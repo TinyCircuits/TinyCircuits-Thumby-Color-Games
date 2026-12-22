@@ -494,9 +494,15 @@ def playGame():
             # Turn left on LB
             if engine_io.LB.is_just_pressed:
                 player_direction = (player_direction - 1) % 4
+                
+            if engine_io.LEFT.is_just_pressed:
+                player_direction = (player_direction - 1) % 4
 
             # Turn right on RB
             if engine_io.RB.is_just_pressed:
+                player_direction = (player_direction + 1) % 4
+                
+            if engine_io.RIGHT.is_just_pressed:
                 player_direction = (player_direction + 1) % 4
 
             # Start boost on B
@@ -971,3 +977,4 @@ while page != PAGE_QUIT:
 
 engine.tick()
 log("Exit")
+
