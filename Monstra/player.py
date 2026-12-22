@@ -125,7 +125,22 @@ class Player(Sprite2DNode):
 				self.scale = Vector2(1, 1)
 
 		# Check player move inputs
-		if io.LB.is_just_pressed:
+		if io.LEFT.is_just_pressed:
+			if (
+				not moving and
+				not self.stunned and
+				self.cooldownMove <= 0 and
+				self.cooldownBumperLeft <= 0
+			):
+				if self.destPositionX == POS_X_RIGHT:
+					self.setPosition(POS_X_CENTER)
+					self.rollFrames = FRAMES_ROLL_LEFT
+				elif self.destPositionX == POS_X_CENTER:
+					self.setPosition(POS_X_LEFT)
+					self.rollFrames = FRAMES_ROLL_LEFT
+			self.cooldownBumperLeft = COOLDOWN_BUTTON
+
+		elif io.LB.is_just_pressed:
 			if (
 				not moving and
 				not self.stunned and
@@ -141,6 +156,21 @@ class Player(Sprite2DNode):
 			self.cooldownBumperLeft = COOLDOWN_BUTTON
 
 		elif io.RB.is_just_pressed:
+			if (
+				not moving and
+				not self.stunned and
+				self.cooldownMove <= 0 and
+				self.cooldownBumperRight <= 0
+			):
+				if self.destPositionX == POS_X_LEFT:
+					self.setPosition(POS_X_CENTER)
+					self.rollFrames = FRAMES_ROLL_RIGHT
+				elif self.destPositionX == POS_X_CENTER:
+					self.setPosition(POS_X_RIGHT)
+					self.rollFrames = FRAMES_ROLL_RIGHT
+			self.cooldownBumperRight = COOLDOWN_BUTTON
+			
+		elif io.RIGHT.is_just_pressed:
 			if (
 				not moving and
 				not self.stunned and
@@ -215,3 +245,6 @@ class Player(Sprite2DNode):
 
 	def shown(self):
 		return self.scale.x > 0
+
+
+

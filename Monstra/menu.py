@@ -129,10 +129,14 @@ class Menu(Sprite2DNode):
 
 		# Check inputs
 		if not self.allDefeated:
-			if io.LB.is_just_pressed:
+			if io.LEFT.is_just_pressed:
 				self.moveArrow(-1)
+			elif io.RIGHT.is_just_pressed:
+				self.moveArrow(1)
 			elif io.RB.is_just_pressed:
 				self.moveArrow(1)
+			elif io.LB.is_just_pressed:
+				self.moveArrow(-1)
 			elif (
 				io.A.is_just_pressed or
 				io.B.is_just_pressed
@@ -282,3 +286,5 @@ class Firework(Sprite2DNode):
 		self.playing = False
 		self.state = STATE_DONE
 		self.scale = Vector2(0, 0)
+
+
