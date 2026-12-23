@@ -6,24 +6,30 @@ https://github.com/ThatBum/chip-8/tree/main/simbuild
 
 An interpreter for the classic 1970s virtual console and its
 descendants: original CHIP-8, S-CHIP (the HP 48 extension, with
-hi-res graphics and scrolling) and Octo's XO-CHIP (colour planes,
+hi-res graphics and scrolling) and Octo's XO-CHIP (color planes,
 64 KB of memory and sampled sound). Comes with five sample games,
 one for each platform profile. Drop your own .ch8, .sc8, .xo8 or
 .c8 files into the roms folder.
 
 Each game can have an optional config file to set its title,
-description, platform, speed, palette, colors, quirks, font and
-button mapping. See readme.txt for the format.
+description, platform, speed, palette, colors, vibration, quirks,
+font and button mapping. See readme.txt for the format.
 
-Menu Controls:
-  - D-pad: scroll the game list
-  - A button: open a game's details, then play
-  - MENU button: back / quit
-  - B button: favorite / unfavorite
+Library Controls:
+  - D-pad u/d: scroll
+  - D-pad l/r: skip 10
+  - A: select/launch
+  - B: favorite/unfavorite
+  - MENU: back/quit
 
-Game Controls:
-  - Set per game in its config file
-  - Short press MENU button: Fn mode (see readme.txt)
-  - Long press MENU button: hold to return to the game list
+In-game Controls:
+  - MENU: pause
+  - Game keys set per game in its config file
+
+Pause Menu Controls:
+  - D-pad u/d: scroll
+  - D-pad l/r: change value
+  - A: select
+  - MENU: back/resume
 
 Author: ThatBum

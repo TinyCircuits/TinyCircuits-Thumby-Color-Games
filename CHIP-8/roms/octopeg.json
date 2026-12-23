@@ -1,6 +1,6 @@
 {
   "title": "Octopeg",
-  "desc": "Chromatophore\n2015-10-29\n\nPeggle clone for Superchip.\n\nD-pad to aim the launcher, A or R to launch the ball.\n\nDEBUG: L to abort ball and tally pending points immediately.",
+  "desc": "Chromatophore\n2015-10-29\n\nPeggle clone for S-CHIP.\n\nD-pad to aim the launcher, A or R to launch the ball.\n\nDEBUG: L to abort ball and tally pending points immediately.",
   "tickrate": 200,
   "keys": {
     "up": 5,
