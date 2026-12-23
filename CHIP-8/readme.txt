@@ -8,7 +8,9 @@ CHIP-8 / S-CHIP / XO-CHIP for Thumby Color
   5. PLATFORMS
 
 ------1. ROMS------
-Put ROMs in the roms folder. Accepts .ch8 .sc8 .xo8 and .c8.
+Put ROMs in the roms folder. Accepts .ch8 .sc8 .xo8 and .c8. File
+extensions are not read as metadata; ROM types are automatically
+detected. See 4. CONFIG FILE VALUES.
 
 ------2. USER INTERFACE------
 Games are sorted in the library alphabetically. Favorited games always
@@ -26,9 +28,9 @@ appear at the top of the list and are sorted separately.
 All pause menu settings apply to the current session only.
 
 ------3. CONFIG FILES------
-One file for each ROM: foo.json applies to foo.ch8. Every value (and the
-config file itself) is optional.
-See 9. REFERENCE for a sample config file.
+One file for each ROM. For example. foo.ch8.json applies to foo.ch8.
+Every value (and the config file itself) is optional. For a sample
+config file, See 9. REFERENCE.
 
 ------4. CONFIG FILE VALUES------
 title     Name in the library. Default: file name.
@@ -52,11 +54,13 @@ desc      Text for the details page. \n starts a new line. Escape quotes
 
 tickrate  Instructions per frame (60 frames/s).
           The platform defaults are reasonable estimates but may need
-          adjustment. See 6. PERF COUNTER.
+          adjustment. See PERF COUNTER.
           Default: See 5. PLATFORMS.
 
 keys      Buttons: up down left right a b l r. Values are keypad keys:
           0-15 ("a"-"f" in quotes also works).
+          See 9. REFERENCE for a table to convert between CHIP-8 keys,
+          Octo keys, and decimal keys.
           These defaults work with many games, especially Modern ones,
           but it's recommended that they're set manually. If "keys" is
           given, these defaults are disabled. Only the buttons listed in
@@ -146,7 +150,7 @@ input will not be accurate.
 
 ------7. SAVES------
 Data that an S-CHIP or XO-CHIP game stores in the flag registers is kept
-in roms/foo.sav. Delete that file to clear it.
+in roms/foo.ch8.sav. Delete that file to clear it.
 
 Favorites are kept in c8app.sav. Invalid or missing ROMs are removed.
 
@@ -178,16 +182,6 @@ documentation.
             |VF
 
 ------9. REFERENCE------
-Here is Octo's keymap compared to the CHIP-8's hexadecimal keypad and
-its decimal equivalent. This is useful for writing config files if the
-game or instructions reference Octo keys.
-  Octo    |CHIP-8   |Decimal
-  --------|---------|-----------
-  1 2 3 4 | 1 2 3 C | 1  2  3 12
-  Q W E R | 4 5 6 D | 4  5  6 13
-  A S D F | 7 8 9 E | 7  8  9 14
-  Z X C V | A 0 B F | 10 0 11 15
-
 Sample config file:
 
 {
@@ -213,3 +207,13 @@ Sample config file:
   },
   "font": "fish"
 }
+
+Here is Octo's keymap compared to the CHIP-8's hexadecimal keypad and
+its decimal equivalent. This is useful for writing config files if the
+game or instructions reference Octo keys.
+  Octo    |CHIP-8   |Decimal
+  --------|---------|-----------
+  1 2 3 4 | 1 2 3 C | 1  2  3 12
+  Q W E R | 4 5 6 D | 4  5  6 13
+  A S D F | 7 8 9 E | 7  8  9 14
+  Z X C V | A 0 B F | 10 0 11 15
