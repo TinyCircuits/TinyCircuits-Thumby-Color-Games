@@ -1,18 +1,18 @@
 CHIP-8 / S-CHIP / XO-CHIP for Thumby Color
 
-------0. CONTENTS------
-  1. ROMS                 6. PERF COUNTER
-  2. USER INTERFACE       7. SAVES
-  3. CONFIG FILES         8. QUIRKS
-  4. CONFIG FILE VALUES   9. REFERENCE
-  5. PLATFORMS
+------00. CONTENTS------
+  01. ROMS                 06. PERF COUNTER
+  02. USER INTERFACE       07. SAVES
+  03. CONFIG FILES         08. QUIRKS
+  04. CONFIG FILE VALUES   09. REFERENCE
+  05. PLATFORMS
 
-------1. ROMS------
+------01. ROMS------
 Put ROMs in the roms folder. Accepts .ch8 .sc8 .xo8 and .c8. File
-extensions are not read as metadata; ROM types are automatically
-detected. See 4. CONFIG FILE VALUES.
+extensions aren't read as metadata; ROM type is detected automatically.
+See 04. CONFIG FILE VALUES.
 
-------2. USER INTERFACE------
+------02. USER INTERFACE------
 Games are sorted in the library alphabetically. Favorited games always
 appear at the top of the list and are sorted separately.
 
@@ -27,12 +27,12 @@ appear at the top of the list and are sorted separately.
 
 All pause menu settings apply to the current session only.
 
-------3. CONFIG FILES------
-One file for each ROM. For example. foo.ch8.json applies to foo.ch8.
+------03. CONFIG FILES------
+One file for each ROM. For example, foo.ch8.json applies to foo.ch8.
 Every value (and the config file itself) is optional. For a sample
-config file, See 9. REFERENCE.
+config file, see 09. REFERENCE.
 
-------4. CONFIG FILE VALUES------
+------04. CONFIG FILE VALUES------
 title     Name in the library. Default: file name.
 
 platform  Auto, CHIP-8 Classic, CHIP-8 Modern, S-CHIP Classic, S-CHIP
@@ -54,12 +54,12 @@ desc      Text for the details page. \n starts a new line. Escape quotes
 
 tickrate  Instructions per frame (60 frames/s).
           The platform defaults are reasonable estimates but may need
-          adjustment. See PERF COUNTER.
-          Default: See 5. PLATFORMS.
+          adjustment. See 06. PERF COUNTER.
+          Default: See 05. PLATFORMS.
 
 keys      Buttons: up down left right a b l r. Values are keypad keys:
           0-15 ("a"-"f" in quotes also works).
-          See 9. REFERENCE for a table to convert between CHIP-8 keys,
+          See 09. REFERENCE for a table to convert between CHIP-8 keys,
           Octo keys, and decimal keys.
           These defaults work with many games, especially Modern ones,
           but it's recommended that they're set manually. If "keys" is
@@ -106,16 +106,17 @@ quirks    Over the years some games were built against interpreters that
           had bugs, undocumented behavior, or unusual implementation
           choices. Quirks are essentially a way of selecting which
           historical interpretation a particular game expects. See
-          settings.txt for games known to need quirks set.
-          Default: See 5. PLATFORMS.
+          settings.txt for games known to need quirks set. Also see
+          08. QUIRKS.
+          Default: See 05. PLATFORMS.
 
 font      Which system font to use. Accepts octo, vip, hp48 or fish.
           fish is a font from a Windows interpreter called Fish 'N'
           Chips; a few games call for it. See settings.txt for which
           ones.
-          Default: See 5. PLATFORMS.
+          Default: See 05. PLATFORMS.
 
-------5. PLATFORMS------
+------05. PLATFORMS------
   Platform        |Tickrate |Font |Quirks set to true
   ----------------|---------|-----|-------------------------
   CHIP-8 Classic  |15       |vip  |clip logic vblank
@@ -124,7 +125,7 @@ font      Which system font to use. Accepts octo, vip, hp48 or fish.
   S-CHIP Modern   |100      |octo |none
   XO-CHIP         |1000     |octo |none
 
-------6. PERF COUNTER------
+------06. PERF COUNTER------
 Set the performance counter mode from the pause menu. This is useful for
 dialing in a tickrate for a given game.
 
@@ -148,13 +149,13 @@ along the bottom of the screen: FPS in red, CPU in green, IDLE in blue.
 Use gameplay to test tickrate. Title screens or the game waiting on user
 input will not be accurate.
 
-------7. SAVES------
+------07. SAVES------
 Data that an S-CHIP or XO-CHIP game stores in the flag registers is kept
 in roms/foo.ch8.sav. Delete that file to clear it.
 
 Favorites are kept in c8app.sav. Invalid or missing ROMs are removed.
 
-------8. QUIRKS------
+------08. QUIRKS------
 Only set these if you know what you're doing. Try changing "platform"
 first before setting quirks. For more information, see Octo's
 documentation.
@@ -181,7 +182,7 @@ documentation.
   vforder   |the carry or borrow flag wins when the destination is
             |VF
 
-------9. REFERENCE------
+------09. REFERENCE------
 Sample config file:
 
 {
