@@ -1,0 +1,17 @@
+{
+  "title": "Breakout",
+  "desc": "Carmelo Cortez\n1979\n\nThe classic game of Breakout. Score as many hits as you can with 19 balls. The game ends when you break through the wall or run out of balls.\n\nD-pad left and right or L and R to move paddle.",
+  "keys": {
+    "left": 4,
+    "right": 6,
+    "l": 4,
+    "r": 6
+  },
+  "colors": {
+    "background": "#001004",
+    "foreground": "#00FF00",
+    "borderquiet": "#001004",
+    "bordersound": "#001004"
+  },
+  "vibration": true
+}
